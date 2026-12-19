@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trabaho.ph — Jobs across the Philippines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF7;
+    --card:#FFFFFF;
+    --ink:#17242A;
+    --ink-soft:#4A5A61;
+    --ink-faint:#82929B;
+    --line:#E4E1D8;
+    --sun:#E07A1F;
+    --sun-deep:#B85E0F;
+    --pine:#2E6E5E;
+    --pine-tint:#E7F0ED;
+    --sun-tint:#FBEFDF;
+    --radius:10px;
+    --font-display:"Fraunces",Georgia,serif;
+    --font-body:"Figtree",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:16px;
+  }
+  :focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Header ---------- */
+  header{
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+    position:sticky;top:0;z-index:50;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:var(--font-display);font-weight:700;font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+  .logo em{font-style:normal;color:var(--sun)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:15px}
+  nav a:hover{color:var(--ink)}
+  .btn{
+    display:inline-block;border:none;cursor:pointer;text-decoration:none;
+    font-family:var(--font-body);font-weight:600;font-size:15px;
+    padding:11px 20px;border-radius:var(--radius);
+    transition:background .15s ease,color .15s ease;
+  }
+  .btn-sun{background:var(--sun);color:#fff}
+  .btn-sun:hover{background:var(--sun-deep)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+  .hero h1{
+    font-family:var(--font-display);font-weight:600;
+    font-size:clamp(38px,6vw,60px);line-height:1.08;letter-spacing:-.015em;
+    max-width:15ch;
+  }
+  .hero p{margin-top:18px;font-size:18px;color:var(--ink-soft);max-width:52ch}
+  .searchbar{
+    margin-top:32px;display:flex;gap:10px;flex-wrap:wrap;
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:10px;box-shadow:0 8px 24px rgba(23,36,42,.06);
+  }
+  .searchbar input{
+    flex:1 1 240px;border:none;background:transparent;
+    font:inherit;font-size:16px;padding:10px 12px;color:var(--ink);
+  }
+  .searchbar input::placeholder{color:var(--ink-soft)}
+  .searchbar input:focus{outline:none}
+  .searchbar .btn{align-self:stretch}
+
+  /* ---------- Stats strip ---------- */
+  .stats{display:flex;gap:40px;flex-wrap:wrap;padding:26px 0;border-bottom:1px solid var(--line)}
+  .stats div strong{font-family:var(--font-display);font-size:26px;font-weight:600;display:block}
+  .stats div span{color:var(--ink-soft);font-size:14px}
+
+  /* ---------- Filters ---------- */
+  .listing{padding:40px 0 72px}
+  .listing-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .listing-head h2{font-family:var(--font-display);font-weight:600;font-size:30px;letter-spacing:-.01em}
+  .count{color:var(--ink-soft);font-size:15px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .chip{
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);
+    font:inherit;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;
+    transition:all .15s ease;
+  }
+  .chip:hover{border-color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  /* ---------- Job rows ---------- */
+  .jobs{border-top:2px solid var(--ink)}
+  .job{
+    display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:center;
+    padding:22px 8px;border-bottom:1px solid var(--line);
+  }
+  .job:hover{background:var(--card)}
+  .badge{
+    width:56px;height:56px;border-radius:12px;display:grid;place-items:center;
+    font-family:var(--font-display);font-weight:700;font-size:22px;color:#fff;
+  }
+  .job h3{font-size:17px;font-weight:700}
+  .job h3 a{color:var(--ink);text-decoration:none}
+  .job h3 a:hover{color:var(--sun-deep)}
+  .job .meta{color:var(--ink-soft);font-size:14px;margin-top:3px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--pine-tint);color:var(--pine)}
+  .tag.sun{background:var(--sun-tint);color:var(--sun-deep)}
+  .apply-btn{white-space:nowrap}
+  .empty{
+    padding:48px 8px;border-bottom:1px solid var(--line);color:var(--ink-soft);
+  }
+  .empty strong{color:var(--ink);display:block;font-size:17px;margin-bottom:4px}
+
+  /* ---------- How it works ---------- */
+  .how{background:var(--ink);color:#fff;padding:64px 0}
+  .how h2{font-family:var(--font-display);font-weight:600;font-size:30px;margin-bottom:36px;letter-spacing:-.01em}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  .step p{color:#B9C4C9;font-size:15px;margin-top:8px;max-width:30ch}
+  .step strong{font-size:17px}
+
+  /* ---------- Post a job ---------- */
+  .post{padding:64px 0;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;border-bottom:1px solid var(--line)}
+  .post h2{font-family:var(--font-display);font-weight:600;font-size:32px;letter-spacing:-.01em;max-width:18ch}
+  .post .lead{color:var(--ink-soft);margin:14px 0 26px;max-width:44ch}
+  .price-card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(23,36,42,.05)}
+  .price-card .amount{font-family:var(--font-display);font-size:40px;font-weight:600}
+  .price-card ul{list-style:none;margin:16px 0 22px}
+  .price-card li{padding:6px 0;font-size:15px;color:var(--ink-soft)}
+  .price-card li::before{content:"✓ ";color:var(--pine);font-weight:700}
+
+  footer{padding:36px 0 48px;color:var(--ink-soft);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* ---------- Modal ---------- */
+  dialog{
+    border:none;border-radius:16px;padding:0;max-width:440px;width:92vw;
+    box-shadow:0 24px 64px rgba(23,36,42,.25);
+  }
+  dialog::backdrop{background:rgba(23,36,42,.5)}
+  .modal-body{padding:28px}
+  .modal-body h3{font-family:var(--font-display);font-weight:600;font-size:24px;margin-bottom:4px}
+  .modal-body .sub{color:var(--ink-soft);font-size:14px;margin-bottom:20px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+  .field input,.field textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:8px;
+    font:inherit;font-size:15px;padding:10px 12px;background:#fff;color:var(--ink);
+  }
+  .field input:focus,.field textarea:focus{outline:2px solid var(--sun);border-color:var(--sun)}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+  .ok-msg{
+    display:none;text-align:center;padding:20px 0 6px;
+  }
+  .ok-msg .tick{font-size:40px}
+  .ok-msg h4{font-family:var(--font-display);font-size:22px;font-weight:600;margin:8px 0 6px}
+  .ok-msg p{color:var(--ink-soft);font-size:15px}
+
+  @media (max-width:820px){
+    .steps{grid-template-columns:1fr;gap:24px}
+    .post{grid-template-columns:1fr}
+    nav ul{display:none}
+  }
+  @media (max-width:600px){
+    .job{grid-template-columns:44px 1fr}
+    .badge{width:44px;height:44px;font-size:17px}
+    .job .side{grid-column:2}
+    .hero{padding:48px 0 36px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">trabaho<em>.ph</em></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#jobs">Browse jobs</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#post">For employers</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-sun" href="#post">Post a job</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Work worth waking up for, anywhere in the Philippines.</h1>
+      <p>Real openings from verified employers — in Manila, Cebu, Davao, and remote. No ghost posts, no sign-up walls to browse.</p>
+      <form class="searchbar" id="searchForm" role="search">
+        <input type="search" id="q" placeholder="Search role, e.g. “accountant” or “customer service”" aria-label="Search jobs">
+        <button class="btn btn-sun" type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">
+      <div><strong>312</strong><span>open roles right now</span></div>
+      <div><strong>96</strong><span>verified employers</span></div>
+      <div><strong>41</strong><span>remote-friendly companies</span></div>
+    </div>
+  </div>
+
+  <section class="listing wrap" id="jobs">
+    <div class="listing-head">
+      <h2>Latest openings</h2>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div class="chips" role="group" aria-label="Filter by category">
+      <button class="chip" data-cat="all" aria-pressed="true">All</button>
+      <button class="chip" data-cat="admin">Admin &amp; HR</button>
+      <button class="chip" data-cat="tech">IT &amp; Engineering</button>
+      <button class="chip" data-cat="service">Customer Service</button>
+      <button class="chip" data-cat="sales">Sales &amp; Marketing</button>
+      <button class="chip" data-cat="remote">Remote only</button>
+    </div>
+
+    <div class="jobs" id="jobList" aria-live="polite"></div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>Finding work, step by step</h2>
+      <div class="steps">
+        <div class="step">
+          <strong>1. Search and filter</strong>
+          <p>Filter by category or location. Every listing shows salary and work setup up front.</p>
+        </div>
+        <div class="step">
+          <strong>2. Apply in one form</strong>
+          <p>One short form per application — name, email, and a short note. Attach your résumé link.</p>
+        </div>
+        <div class="step">
+          <strong>3. Employers reply directly</strong>
+          <p>Verified employers get back within 5 working days. You'll hear a clear yes or no.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="post wrap" id="post">
+    <div>
+      <h2>Hiring? Put your role in front of the right people.</h2>
+      <p class="lead">Your listing appears on the board within one working day. Every posting is reviewed by a real person to keep the board clean.</p>
+      <a class="btn btn-sun" href="mailto:hiring@trabaho.ph">Post a job — ₱899 / 30 days</a>
+    </div>
+    <div class="price-card">
+      <span class="amount">₱899</span>
+      <span style="color:var(--ink-soft)"> per listing, 30 days</span>
+      <ul>
+        <li>Visible to 40,000+ weekly visitors</li>
+        <li>Human review within 1 working day</li>
+        <li>Applicants emailed straight to you</li>
+        <li>Edit or repost any time</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 trabaho.ph — Made for job seekers everywhere</span>
+    <span>hiring@trabaho.ph</span>
+  </div>
+</footer>
+
+<dialog id="applyModal">
+  <form class="modal-body" id="applyForm" method="dialog">
+    <div id="formView">
+      <h3>Apply to <span id="applyRole"></span></h3>
+      <p class="sub" id="applyCompany"></p>
+      <div class="field">
+        <label for="fName">Full name</label>
+        <input id="fName" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="fEmail">Email</label>
+        <input id="fEmail" type="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="fLink">Résumé link (Google Drive, LinkedIn…)</label>
+        <input id="fLink" type="url" placeholder="https://…">
+      </div>
+      <div class="field">
+        <label for="fNote">Why you're a good fit (optional)</label>
+        <textarea id="fNote" rows="3"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-sun">Send application</button>
+      </div>
+    </div>
+    <div class="ok-msg" id="okView">
+      <div class="tick">✓</div>
+      <h4>Application sent</h4>
+      <p><span id="okRole"></span> will get back to you within 5 working days.</p>
+      <div class="modal-actions" style="justify-content:center">
+        <button type="button" class="btn btn-ghost" id="doneBtn">Close</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  const jobs = [
+    {title:"Senior Frontend Developer", company:"PayNative", cat:"tech", loc:"Remote", work:"Remote", salary:"₱90,000–₱120,000/mo", posted:"2 days ago", color:"#2E6E5E", letter:"P"},
+    {title:"Customer Service Representative", company:"Helpline BPO", cat:"service", loc:"Quezon City", work:"On-site", salary:"₱22,000–₱26,000/mo", posted:"1 day ago", color:"#E07A1F", letter:"H"},
+    {title:"HR Generalist", company:"Lighthouse Logistics", cat:"admin", loc:"Pasig", work:"Hybrid", salary:"₱35,000–₱42,000/mo", posted:"3 days ago", color:"#17242A", letter:"L"},
+    {title:"Digital Marketing Specialist", company:"Sunbeam Retail", cat:"sales", loc:"Makati", work:"On-site", salary:"₱38,000–₱45,000/mo", posted:"5 days ago", color:"#2E6E5E", letter:"S"},
+    {title:"Backend Engineer (Go)", company:"PayNative", cat:"tech", loc:"Remote", work:"Remote", salary:"₱110,000–₱150,000/mo", posted:"4 days ago", color:"#17242A", letter:"P"},
+    {title:"Admin Assistant", company:"Dr. Reyes Dental Clinic", cat:"admin", loc:"Cebu City", work:"On-site", salary:"₱18,000–₱22,000/mo", posted:"1 week ago", color:"#E07A1F", letter:"D"},
+    {title:"Technical Support Analyst", company:"CloudStep", cat:"service", loc:"Remote", work:"Remote", salary:"₱28,000–₱34,000/mo", posted:"2 days ago", color:"#17242A", letter:"C"},
+    {title:"Sales Account Executive", company:"Sunbeam Retail", cat:"sales", loc:"Davao City", work:"On-site", salary:"₱30,000 + commission", posted:"6 days ago", color:"#E07A1F", letter:"S"},
+    {title:"QA Automation Engineer", company:"CloudStep", cat:"tech", loc:"Remote", work:"Remote", salary:"₱75,000–₱95,000/mo", posted:"3 days ago", color:"#2E6E5E", letter:"C"},
+    {title:"Recruitment Coordinator", company:"Helpline BPO", cat:"admin", loc:"Mandaluyong", work:"Hybrid", salary:"₱26,000–₱32,000/mo", posted:"4 days ago", color:"#17242A", letter:"H"},
+  ];
+
+  const list = document.getElementById("jobList");
+  const count = document.getElementById("count");
+  const chips = [...document.querySelectorAll(".chip")];
+  let activeCat = "all";
+  let query = "";
+
+  function render(){
+    const shown = jobs.filter(j =>
+      (activeCat === "all" || j.cat === activeCat) &&
+      (j.title + " " + j.company + " " + j.loc).toLowerCase().includes(query)
+    );
+    count.textContent = shown.length + (shown.length === 1 ? " role" : " roles");
+    if(!shown.length){
+      list.innerHTML = `<div class="empty"><strong>No roles match your search.</strong>Try a broader term, or clear the category filter.</div>`;
+      return;
+    }
+    list.innerHTML = shown.map(j => `
+      <article class="job">
+        <div class="badge" style="background:${j.color}" aria-hidden="true">${j.letter}</div>
+        <div>
+          <h3><a href="#jobs">${j.title}</a></h3>
+          <div class="meta">${j.company} · ${j.loc} · ${j.posted}</div>
+          <div class="tags">
+            <span class="tag">${j.salary}</span>
+            <span class="tag sun">${j.work}</span>
+          </div>
+        </div>
+        <div class="side">
+          <button class="btn btn-ghost apply-btn" data-title="${j.title}" data-company="${j.company}">Apply</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  document.getElementById("searchForm").addEventListener("submit", e => {
+    e.preventDefault();
+    query = document.getElementById("q").value.trim().toLowerCase();
+    render();
+    document.getElementById("jobList").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  chips.forEach(chip => chip.addEventListener("click", () => {
+    chips.forEach(c => c.setAttribute("aria-pressed","false"));
+    chip.setAttribute("aria-pressed","true");
+    activeCat = chip.dataset.cat;
+    render();
+  }));
+
+  // Apply modal
+  const modal = document.getElementById("applyModal");
+  const formView = document.getElementById("formView");
+  const okView = document.getElementById("okView");
+
+  list.addEventListener("click", e => {
+    const btn = e.target.closest(".apply-btn");
+    if(!btn) return;
+    document.getElementById("applyRole").textContent = btn.dataset.title;
+    document.getElementById("okRole").textContent = btn.dataset.title;
+    document.getElementById("applyCompany").textContent = btn.dataset.company;
+    formView.style.display = "";
+    okView.style.display = "none";
+    document.getElementById("applyForm").reset();
+    modal.showModal();
+    document.getElementById("fName").focus();
+  });
+
+  document.getElementById("applyForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if(!document.getElementById("applyForm").reportValidity()) return;
+    formView.style.display = "none";
+    okView.style.display = "block";
+  });
+
+  document.getElementById("cancelBtn").addEventListener("click", () => modal.close());
+  document.getElementById("doneBtn").addEventListener("click", () => modal.close());
+
+  render();
+</script>
+</body>
+</html>
